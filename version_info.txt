@@ -1,0 +1,28 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 1, 0),
+    prodvers=(1, 0, 1, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '040904B0',
+          [StringStruct('CompanyName', 'qijie051407-spec'),
+           StringStruct('FileDescription', 'AI Image Labeler - batch-add AI disclosure labels to images'),
+           StringStruct('FileVersion', '1.0.1'),
+           StringStruct('InternalName', 'ai-image-labeler'),
+           StringStruct('LegalCopyright', 'MIT License'),
+           StringStruct('OriginalFilename', 'ai-image-labeler.exe'),
+           StringStruct('ProductName', 'AI Image Labeler'),
+           StringStruct('ProductVersion', '1.0.1')])
+      ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

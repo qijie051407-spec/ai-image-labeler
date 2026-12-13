@@ -18,8 +18,9 @@ visible disclosure on every post.
 
 ## Usage
 
-**Windows, no setup:** download `ai-image-labeler.exe` from the
-[Releases](../../releases) page and double-click it. Nothing to install.
+**Windows, no setup:** download `ai-image-labeler-windows.zip` from the
+[Releases](../../releases) page, unzip it, and double-click
+`ai-image-labeler.exe`. Portable, nothing to install.
 Pick images or a folder, type whatever label text you want (default:
 "Made with AI"; the app remembers your text for next time), click 开始标注
 (Start). Labeled images appear in a `labeled/` folder next to the originals.
@@ -58,11 +59,13 @@ Originals are never modified.
 
 ### 怎么用（Windows，不用懂编程）
 
-**最简单：下载现成版，什么都不用装**
+**最简单：下载绿色版，什么都不用装**
 
-到 [Releases 页面](../../releases) 下载 **ai-image-labeler.exe**，
-双击打开：点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
+到 [Releases 页面](../../releases) 下载 **ai-image-labeler-windows.zip**，
+解压后双击里面的 **ai-image-labeler.exe**（蓝色图标）：
+点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
 标注好的图片就在原图旁边的 **labeled** 文件夹里。
+压缩包里还有一份「使用说明.txt」。
 
 标注文字填你自己想要的：默认是英语 "Made with AI"，
 想用俄语就改成「Создано ИИ」，想用中文、署自己的名字都行。
