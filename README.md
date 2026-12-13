@@ -18,12 +18,14 @@ visible disclosure on every post.
 
 ## Usage
 
-Requires Python 3 and Pillow (`pip install Pillow`).
+**Windows, no setup:** download `ai-image-labeler.exe` from the
+[Releases](../../releases) page and double-click it. Nothing to install.
+Pick images or a folder, type whatever label text you want (default:
+"Made with AI"; the app remembers your text for next time), click 开始标注
+(Start). Labeled images appear in a `labeled/` folder next to the originals.
 
-**GUI (easiest):** double-click `label_gui.pyw`, pick images or a folder,
-type whatever label text you want (default: "Made with AI"; the app remembers
-your text for next time), click 开始标注 (Start). Labeled images appear in a
-`labeled/` folder next to the originals.
+**From source** (any OS): requires Python 3 and Pillow (`pip install Pillow`).
+Double-click `label_gui.pyw` for the GUI, or use the command line below.
 
 **Command line:**
 
@@ -56,6 +58,23 @@ Originals are never modified.
 
 ### 怎么用（Windows，不用懂编程）
 
+**最简单：下载现成版，什么都不用装**
+
+到 [Releases 页面](../../releases) 下载 **ai-image-labeler.exe**，
+双击打开：点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
+标注好的图片就在原图旁边的 **labeled** 文件夹里。
+
+标注文字填你自己想要的：默认是英语 "Made with AI"，
+想用俄语就改成「Создано ИИ」，想用中文、署自己的名字都行。
+改完它会记住，下次打开自动填好，不用重复改。
+
+（第一次打开如果 Windows 弹出蓝色提示，点「更多信息」→「仍要运行」。
+这是因为软件没买数字签名，不是病毒，源码都在这个页面上可以检查。）
+
+---
+
+下面是备用方法（下载不到 exe 时才需要）：
+
 **第一步：装 Python（只装一次）**
 到 https://www.python.org/downloads/ 下载安装。安装时记得勾选
 **Add Python to PATH** 这个选项，再点 Install Now。
@@ -75,10 +94,6 @@ pip install Pillow
 双击文件夹里的 **label_gui.pyw**，会弹出一个小窗口：
 点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
 标注好的图片就在原图旁边的 **labeled** 文件夹里。
-
-标注文字填你自己想要的：默认是英语 "Made with AI"，
-想用俄语就改成「Создано ИИ」，想用中文、署自己的名字都行。
-改完它会记住，下次打开自动填好，不用重复改。
 
 ### 命令行用法（懂一点电脑的）
 

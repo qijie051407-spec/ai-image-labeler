@@ -60,8 +60,12 @@ class App(tk.Tk):
 
     @staticmethod
     def config_path():
-        return os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            "label_config.txt")
+        # 打包成 exe 后，配置文件放在 exe 旁边；脚本运行时放在脚本旁边
+        if getattr(sys, "frozen", False):
+            base = os.path.dirname(sys.executable)
+        else:
+            base = os.path.dirname(os.path.abspath(__file__))
+        return os.path.join(base, "label_config.txt")
 
     def load_last_text(self):
         """上次用的标注文字，下次打开自动填好；第一次用默认英语。"""
