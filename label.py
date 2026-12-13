@@ -6,7 +6,7 @@
 
 Usage:
     python3 label.py photo.jpg
-    python3 label.py ./images/ -t "Made with AI"
+    python3 label.py ./images/ -t "Создано ИИ"
     python3 label.py a.jpg b.png -o ./out --width 0.16
 """
 
@@ -55,7 +55,7 @@ def fit_font(text, target_width, font_path):
     return best
 
 
-def label_image(img, text="Создано ИИ", width_ratio=0.16):
+def label_image(img, text="Made with AI", width_ratio=0.16):
     """Return a copy of img with the disclosure label at the top-right."""
     img = img.convert("RGB")
     w, h = img.size
@@ -104,8 +104,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="给图片批量添加 AI 标注 / Batch AI-disclosure labeling for images")
     parser.add_argument("inputs", nargs="+", help="图片文件或文件夹")
-    parser.add_argument("-t", "--text", default="Создано ИИ",
-                        help="标注文字（默认: Создано ИИ）")
+    parser.add_argument("-t", "--text", default="Made with AI",
+                        help="标注文字（默认: Made with AI）")
     parser.add_argument("-o", "--output", default="labeled",
                         help="输出文件夹（默认: labeled）")
     parser.add_argument("--width", type=float, default=0.16,

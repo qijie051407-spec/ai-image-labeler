@@ -48,8 +48,8 @@ class App(tk.Tk):
 
         text_row = tk.Frame(self)
         text_row.pack(pady=14)
-        tk.Label(text_row, text="标注文字：").pack(side="left")
-        self.text_var = tk.StringVar(value="Создано ИИ")
+        tk.Label(text_row, text="标注文字（填你想要的）：").pack(side="left")
+        self.text_var = tk.StringVar(value=self.load_last_text())
         tk.Entry(text_row, textvariable=self.text_var, width=24).pack(side="left")
 
         tk.Button(self, text="开始标注", width=20, height=2,
@@ -57,6 +57,29 @@ class App(tk.Tk):
 
         self.status = tk.Label(self, text="", fg="#1a7f37")
         self.status.pack(pady=6)
+
+    @staticmethod
+    def config_path():
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "label_config.txt")
+
+    def load_last_text(self):
+        """上次用的标注文字，下次打开自动填好；第一次用默认英语。"""
+        try:
+            with open(self.config_path(), encoding="utf-8") as f:
+                saved = f.read().strip()
+            if saved:
+                return saved
+        except OSError:
+            pass
+        return "Made with AI"
+
+    def save_last_text(self, text):
+        try:
+            with open(self.config_path(), "w", encoding="utf-8") as f:
+                f.write(text)
+        except OSError:
+            pass
 
     def pick_files(self):
         paths = filedialog.askopenfilenames(
@@ -83,7 +106,8 @@ class App(tk.Tk):
         if not self.files:
             messagebox.showwarning("还没选图", "先点上面的按钮选择图片或文件夹。")
             return
-        text = self.text_var.get().strip() or "Создано ИИ"
+        text = self.text_var.get().strip() or "Made with AI"
+        self.save_last_text(text)
         done, failed = 0, 0
         out_dir = None
         for path in self.files:

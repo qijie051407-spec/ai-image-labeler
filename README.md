@@ -21,17 +21,18 @@ visible disclosure on every post.
 Requires Python 3 and Pillow (`pip install Pillow`).
 
 **GUI (easiest):** double-click `label_gui.pyw`, pick images or a folder,
-click 开始标注 (Start). Labeled images appear in a `labeled/` folder next to
-the originals.
+type whatever label text you want (default: "Made with AI"; the app remembers
+your text for next time), click 开始标注 (Start). Labeled images appear in a
+`labeled/` folder next to the originals.
 
 **Command line:**
 
 ```bash
-# One image, default Russian label «Создано ИИ»
+# One image, default label "Made with AI"
 python3 label.py photo.jpg
 
-# A whole folder, English label
-python3 label.py ./images/ -t "Made with AI"
+# A whole folder, Russian label
+python3 label.py ./images/ -t "Создано ИИ"
 
 # Custom output folder and label size (20% of image width)
 python3 label.py a.jpg b.png -o ./out --width 0.20
@@ -44,8 +45,8 @@ Originals are never modified.
 ## 中文说明（给朋友们的版本）
 
 这是一个免费小工具：给 AI 生成的图片**批量加上标注**，比如右上角的
-「Создано ИИ」（俄语，意思是"AI 制作"）。发帖子之前把图过一遍，
-一张张手动加标注的麻烦就省了。
+"Made with AI"，也可以改成俄语「Создано ИИ」或你自己的署名。
+发帖子之前把图过一遍，一张张手动加标注的麻烦就省了。
 
 - 标注大小按图片宽度自动缩放，大图小图都合适
 - 背景深自动用白字，背景浅自动用黑字，带描边，怎么都看得清
@@ -75,14 +76,15 @@ pip install Pillow
 点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
 标注好的图片就在原图旁边的 **labeled** 文件夹里。
 
-就这么简单。标注文字默认是俄语的「Создано ИИ」，
-想换成别的，在窗口里改一下就行。
+标注文字填你自己想要的：默认是英语 "Made with AI"，
+想用俄语就改成「Создано ИИ」，想用中文、署自己的名字都行。
+改完它会记住，下次打开自动填好，不用重复改。
 
 ### 命令行用法（懂一点电脑的）
 
 ```bash
-python3 label.py 图片.jpg                  # 单张，默认俄语标注
-python3 label.py ./图片文件夹/ -t "AI 生成"  # 整文件夹，自定义文字
+python3 label.py 图片.jpg                    # 单张，默认 "Made with AI"
+python3 label.py ./图片文件夹/ -t "Создано ИИ"  # 整文件夹，自定义文字
 python3 label.py a.jpg b.png -o ./out --width 0.20
 ```
 
