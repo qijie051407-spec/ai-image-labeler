@@ -19,14 +19,23 @@ jobs:
       - name: Install dependencies
         run: pip install Pillow pyinstaller
       - name: Build exe
-        run: pyinstaller --onefile --windowed --name ai-image-labeler label_gui.pyw
+        run: pyinstaller --onefile --windowed --name ai-image-labeler --icon icon.ico --version-file version_info.txt label_gui.pyw
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item dist/ai-image-labeler.exe package/
+          Copy-Item usage-cn.txt "package/使用说明.txt"
+          Compress-Archive -Path package/* -DestinationPath ai-image-labeler-windows.zip -Force
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ai-image-labeler-windows
-          path: dist/ai-image-labeler.exe
-      - name: Attach exe to release
+          path: ai-image-labeler-windows.zip
+      - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/ai-image-labeler.exe
+          files: |
+            ai-image-labeler-windows.zip
+            dist/ai-image-labeler.exe
