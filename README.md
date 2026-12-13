@@ -13,11 +13,18 @@ visible disclosure on every post.
 - Label width scales with the image (default: 16% of image width)
 - Text color auto-switches black/white based on the background, with outline
 - Custom label text in any language (Cyrillic, Latin, …)
+- GUI version for non-programmers: double-click and pick your images
 - No uploads, no accounts — runs fully offline
 
 ## Usage
 
 Requires Python 3 and Pillow (`pip install Pillow`).
+
+**GUI (easiest):** double-click `label_gui.pyw`, pick images or a folder,
+click 开始标注 (Start). Labeled images appear in a `labeled/` folder next to
+the originals.
+
+**Command line:**
 
 ```bash
 # One image, default Russian label «Создано ИИ»
@@ -30,20 +37,54 @@ python3 label.py ./images/ -t "Made with AI"
 python3 label.py a.jpg b.png -o ./out --width 0.20
 ```
 
-Labeled images are written to the output folder (`labeled/` by default);
-originals are never modified.
+Originals are never modified.
 
-## 中文说明
+---
 
-给图片批量添加 AI 标注（如右上角的「Создано ИИ」）：标注大小按图片宽度
-自动缩放，文字颜色按背景明暗自动切换黑白并带描边，深色图、浅色图都看得清。
+## 中文说明（给朋友们的版本）
 
-```bash
-python3 label.py 图片.jpg              # 单张，默认俄语标注
-python3 label.py ./图片文件夹/ -t "AI 生成"   # 整文件夹，自定义文字
+这是一个免费小工具：给 AI 生成的图片**批量加上标注**，比如右上角的
+「Создано ИИ」（俄语，意思是"AI 制作"）。发帖子之前把图过一遍，
+一张张手动加标注的麻烦就省了。
+
+- 标注大小按图片宽度自动缩放，大图小图都合适
+- 背景深自动用白字，背景浅自动用黑字，带描边，怎么都看得清
+- 标注文字可以改，俄语、英语、中文都行
+- 原图不会被修改，标注好的图单独放在一个文件夹里
+- 完全离线运行，不上传你的图片，不要账号
+
+### 怎么用（Windows，不用懂编程）
+
+**第一步：装 Python（只装一次）**
+到 https://www.python.org/downloads/ 下载安装。安装时记得勾选
+**Add Python to PATH** 这个选项，再点 Install Now。
+
+**第二步：装一个组件（只装一次）**
+按 Win+R，输入 `cmd` 回车，在黑窗口里输入下面这行回车：
+
+```
+pip install Pillow
 ```
 
-原图不会被修改，标注好的图片输出到 `labeled/` 文件夹。
+**第三步：下载这个工具**
+在本页右上方点绿色的 **Code** 按钮 → **Download ZIP**，
+下载后解压到一个文件夹。
+
+**第四步：双击运行**
+双击文件夹里的 **label_gui.pyw**，会弹出一个小窗口：
+点「选择图片」或「选择整个文件夹」→ 点「开始标注」。
+标注好的图片就在原图旁边的 **labeled** 文件夹里。
+
+就这么简单。标注文字默认是俄语的「Создано ИИ」，
+想换成别的，在窗口里改一下就行。
+
+### 命令行用法（懂一点电脑的）
+
+```bash
+python3 label.py 图片.jpg                  # 单张，默认俄语标注
+python3 label.py ./图片文件夹/ -t "AI 生成"  # 整文件夹，自定义文字
+python3 label.py a.jpg b.png -o ./out --width 0.20
+```
 
 ## License
 
