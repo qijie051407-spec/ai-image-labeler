@@ -15,6 +15,8 @@ by the background brightness so it stays readable on any picture.
 Built for social-media creators who post AI-generated images and need a
 visible disclosure on every post.
 
+![Before and after: AI label added to the top-right corner](demo.png)
+
 ## Features
 
 - Labels a single image, many images, or a whole folder in one run
