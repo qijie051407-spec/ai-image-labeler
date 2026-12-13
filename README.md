@@ -1,5 +1,13 @@
 # ai-image-labeler
 
+## 📥 下载 Download（Windows 绿色版，不用安装）
+
+**[👉 点这里下载 ai-image-labeler-windows.zip](https://github.com/qijie051407-spec/ai-image-labeler/releases/latest/download/ai-image-labeler-windows.zip)**
+
+解压后双击里面的 **ai-image-labeler.exe**（蓝色图标）就能用，什么都不用装。
+中文说明在本页下方「中文说明」一节。所有版本在
+[Releases 页面](https://github.com/qijie051407-spec/ai-image-labeler/releases)。
+
 Batch-add an AI-disclosure label (e.g. "Создано ИИ", "Made with AI") to your
 images — sized automatically to the image width, with black/white text chosen
 by the background brightness so it stays readable on any picture.
@@ -105,6 +113,16 @@ python3 label.py 图片.jpg                    # 单张，默认 "Made with AI"
 python3 label.py ./图片文件夹/ -t "Создано ИИ"  # 整文件夹，自定义文字
 python3 label.py a.jpg b.png -o ./out --width 0.20
 ```
+
+## Code signing policy
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+- Author, reviewer and approver: [qijie051407-spec](https://github.com/qijie051407-spec)
+- Only binaries built by GitHub Actions from this repository's tagged
+  releases are submitted for signing. Locally built binaries are never signed.
+- This program does not collect or transmit any user data. It runs fully
+  offline and does not upload images anywhere.
 
 ## License
 
